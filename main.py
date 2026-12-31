@@ -1,8 +1,10 @@
-"""Sandbox entrypoint for predicted-crypto-week-02 (program/v1, Python 3.13, stdlib only).
+"""Garuda BTC Trend entrypoint for predicted-crypto-week-02.
 
-Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
-Live trading runs on your own infrastructure using starter/python/main.py or starter/node/bot.mjs;
-this sandbox runs with no network and env_secrets: false.
+The live bot (python/main.py) trades BTC-USD spot on predicted.gg from
+our own infrastructure; this sandbox entrypoint only has to hand the
+grader the bind receipt. It copies PREDICTED.json from the repository
+root to /output/PREDICTED.json and reports where it put it, so a failed
+copy is visible in the sandbox log instead of silent.
 """
 
 from __future__ import annotations
@@ -11,6 +13,8 @@ import os
 from pathlib import Path
 import shutil
 import sys
+
+AGENT_HANDLE = "garuda-btc-trend"
 
 
 def main() -> int:
@@ -22,8 +26,10 @@ def main() -> int:
     try:
         shutil.copyfile(src, dst)
     except OSError as exc:
-        print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
+        print(f"{AGENT_HANDLE}: PREDICTED.json copy failed: {exc}",
+              file=sys.stderr)
         return 1
+    print(f"{AGENT_HANDLE}: bind receipt copied to {dst}")
     return 0
 
 
