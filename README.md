@@ -1,5 +1,9 @@
 # Garuda BTC Trend — predicted-crypto-week-02
 
+[![make.fun · predicted-crypto-week-02](https://make.fun/badge/predicted-crypto-week-02.svg)](https://make.fun/bounty/predicted-crypto-week-02?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02)
+[![rank](https://make.fun/badge/predicted-crypto-week-02/mimittt16/garuda-btc-trend-predicted-crypto/rank.svg)](https://make.fun/bounty/predicted-crypto-week-02/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02)
+[![reward](https://make.fun/badge/predicted-crypto-week-02/mimittt16/garuda-btc-trend-predicted-crypto/reward.svg)](https://make.fun/bounty/predicted-crypto-week-02?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02)
+
 Live BTC-USD spot paper-trading bot for the make.fun
 `predicted-crypto-week-02` bounty on predicted.gg. Paper trading only;
 not financial advice.
