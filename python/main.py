@@ -72,11 +72,17 @@ def api_json(base: str, key: str, path: str, payload: dict | None = None) -> dic
             "Authorization": f"Bearer {key}",
         },
     )
-    try:
-        with urlopen(req, timeout=30) as resp:
-            return json.loads(resp.read().decode())
-    except HTTPError as exc:
-        raise RuntimeError(f"HTTP {exc.code} {path}: {exc.read().decode(errors='replace')[:300]}") from exc
+    last = None
+    for attempt in range(3):
+        try:
+            with urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode())
+        except HTTPError as exc:
+            raise RuntimeError(f"HTTP {exc.code} {path}: {exc.read().decode(errors='replace')[:300]}") from exc
+        except Exception as exc:  # transient disconnects; orders carry idempotent client_order_id
+            last = exc
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"{path}: {last}")
 
 
 def fetch_json(url: str) -> Any:
